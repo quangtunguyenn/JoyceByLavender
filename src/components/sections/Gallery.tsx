@@ -27,7 +27,7 @@ export function Gallery() {
               onClick={() => setCat(t.id)}
               className={cn(
                 "relative border px-3.5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 md:shrink-0 md:border-0 md:px-6 md:py-4 md:tracking-[0.22em]",
-                cat === t.id ? "border-brown bg-brown text-cream md:bg-transparent md:text-brown" : "border-brown/25 text-mocha/80 hover:text-brown md:text-mocha/70",
+                cat === t.id ? "border-brown bg-brown text-cream md:bg-transparent md:text-brown" : "border-brown/30 text-mocha hover:text-brown",
               )}
             >
               {t.label}

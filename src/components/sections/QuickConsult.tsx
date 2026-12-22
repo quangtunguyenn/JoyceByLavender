@@ -17,7 +17,7 @@ type Props = {
 type Status = "idle" | "submitting" | "success" | "error";
 
 const input =
-  "w-full border-0 border-b border-brown/30 bg-transparent px-0 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-mocha/60 focus:border-brown";
+  "w-full border-0 border-b border-brown/30 bg-transparent px-0 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-mocha/80 focus:border-brown";
 
 /** Form tư vấn nhanh dưới 4 khung ảnh hero: dùng chung schema + API với form đặt lịch chính. */
 export function QuickConsult({ options, selected, onSelect }: Props) {

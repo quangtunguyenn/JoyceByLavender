@@ -6,7 +6,7 @@
   --color-champagne: #f0e0bf;
   --color-sand: #e3d0ac;
   --color-gold: #b58e55;
-  --color-mocha: #8b6b4a;
+  --color-mocha: #6f5136;
   --color-brown: #5e3410;
   --color-ink: #2a180b;
 
@@ -22,7 +22,7 @@
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes swipe-hint {
-    0%, 100% { transform: translateX(0); opacity: 0.55; }
+    0%, 100% { transform: translateX(0); opacity: 0.85; }
     50% { transform: translateX(-14px); opacity: 1; }
   }
   @keyframes marquee {

@@ -30,13 +30,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     };
     document.addEventListener("click", onClick);
 
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onLoad);
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-
     return () => {
       document.removeEventListener("click", onClick);
-      window.removeEventListener("load", onLoad);
       gsap.ticker.remove(tick);
       lenis.destroy();
       setLenis(null);

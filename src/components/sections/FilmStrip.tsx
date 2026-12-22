@@ -7,7 +7,7 @@ import { Photo } from "@/components/ui/Photo";
 import type { GalleryItem } from "@/content/sections";
 import { cn } from "@/lib/cn";
 
-const COPIES = 4; // lặp 4 lần, dịch đúng 1/4 -> vòng lặp liền mạch trên màn rất rộng
+const COPIES = 2; // lặp 2 lần, dịch đúng 1/2 -> vòng lặp liền mạch (đủ rộng cho mọi màn hình vì mỗi tab ≥ 8 khung)
 
 function Holes() {
   return (
@@ -85,7 +85,7 @@ export function FilmStrip({ items, onOpen, reverse, duration = 70, frameClass, c
         {frames.map(({ g, i, key, n, hidden }) => (
           <li key={key} aria-hidden={hidden || undefined} className="shrink-0 border-r border-black/50 bg-[#1b110a]">
             <Holes />
-            <button type="button" tabIndex={hidden ? -1 : 0} onClick={() => onOpen(i)} aria-label={`Xem ảnh: ${g.alt}`} className="group relative mx-1.5 block cursor-zoom-in overflow-hidden outline-offset-2">
+            <button type="button" tabIndex={hidden ? -1 : 0} onClick={() => onOpen(i)} aria-label={`${String(n).padStart(2, "0")}A – xem ảnh: ${g.alt}`} className="group relative mx-1.5 block cursor-zoom-in overflow-hidden outline-offset-2">
               <span className={cn("relative block aspect-[4/5]", frameClass)}>
                 <Photo k={g.image} alt={hidden ? "" : g.alt} fill sizes="(min-width:768px) 420px, 62vw" className="grayscale-[0.25] sepia-[0.18] transition-all duration-700 group-hover:scale-[1.06] group-hover:grayscale-0 group-hover:sepia-0" />
               </span>

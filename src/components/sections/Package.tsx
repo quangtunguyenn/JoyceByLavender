@@ -46,14 +46,14 @@ export function Package() {
             <li key={it.no} data-reveal data-delay={i * 0.1} className="border-t border-cream/15 py-8 lg:border-l lg:border-t-0 lg:px-8 lg:first:border-l-0 lg:first:pl-0">
               <span className="font-display text-4xl italic text-gold">{it.no}</span>
               <h3 className="mt-4 font-display text-2xl text-cream md:text-[1.7rem]">{it.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-cream/60">{it.text}</p>
+              <p className="mt-3 text-sm leading-relaxed text-cream/75">{it.text}</p>
             </li>
           ))}
         </ul>
 
         <div className="mt-14 flex flex-col items-center gap-6 text-center md:mt-20" data-reveal>
           <Button href="#contact" variant="light">Nhận tư vấn gói cưới <Arrow /></Button>
-          <p className="text-sm text-cream/55">
+          <p className="text-sm text-cream/70">
             {site.phones.map((p, i) => (
               <span key={p.number}>
                 {i > 0 && " · "}

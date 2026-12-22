@@ -61,7 +61,7 @@ export function Collection() {
               role="tab"
               aria-selected={cat === t.id}
               onClick={() => pick(t.id)}
-              className={cn("relative border px-3.5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 md:shrink-0 md:border-0 md:px-6 md:py-4 md:tracking-[0.22em]", cat === t.id ? "border-brown bg-brown text-cream md:bg-transparent md:text-brown" : "border-brown/25 text-mocha/80 hover:text-brown md:text-mocha/70")}
+              className={cn("relative border px-3.5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 md:shrink-0 md:border-0 md:px-6 md:py-4 md:tracking-[0.22em]", cat === t.id ? "border-brown bg-brown text-cream md:bg-transparent md:text-brown" : "border-brown/30 text-mocha hover:text-brown")}
             >
               {t.label}
               <span className={cn("absolute inset-x-4 bottom-0 hidden h-px md:block origin-left bg-brown transition-transform duration-500 md:inset-x-6", cat === t.id ? "scale-x-100" : "scale-x-0")} />
@@ -82,7 +82,7 @@ export function Collection() {
                   aria-current={idx === i}
                   className={cn(
                     "flex w-full items-baseline gap-3 whitespace-nowrap py-2 text-left text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 lg:whitespace-normal lg:py-2.5",
-                    idx === i ? "text-brown" : "text-mocha/55 hover:text-brown",
+                    idx === i ? "text-brown" : "text-mocha hover:text-brown",
                   )}
                 >
                   <span className="font-display text-sm italic normal-case tracking-normal">{pad(i)}</span>
@@ -110,7 +110,7 @@ export function Collection() {
                 </div>
               ))}
             </div>
-            <span aria-hidden className="absolute -left-9 bottom-10 hidden origin-bottom-left -rotate-90 text-[10px] font-medium uppercase tracking-[0.4em] text-mocha/70 xl:block">Joyce · Bridal Atelier</span>
+            <span aria-hidden className="absolute -left-9 bottom-10 hidden origin-bottom-left -rotate-90 text-[10px] font-medium uppercase tracking-[0.4em] text-mocha xl:block">Joyce · Bridal Atelier</span>
             </div>
             <p aria-hidden className={cn("mt-9 text-center text-[11px] font-medium uppercase tracking-[0.28em] text-mocha transition-opacity duration-500 lg:hidden", swiped ? "opacity-0" : "animate-swipe-hint")}>Vuốt ngang để xem thêm váy</p>
           </div>

@@ -65,7 +65,7 @@ export function Select({ name, label, placeholder, options, error, className }: 
         className={cn(
           "flex w-full items-center justify-between gap-3 border-0 border-b bg-transparent px-0 pb-2.5 pt-8 text-left text-[15px] outline-none transition-colors",
           open ? "border-brown" : "border-brown/30 focus-visible:border-brown",
-          current ? "text-ink" : "text-mocha/70",
+          current ? "text-ink" : "text-mocha",
         )}
       >
         <span className="truncate">{current ? current.label : placeholder}</span>

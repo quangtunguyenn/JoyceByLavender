@@ -36,8 +36,8 @@ for (const [idx, key] of Object.entries(PICK)) {
   const input = path.join(SRC, file);
   const out = path.join(OUT, `${key}.jpg`);
   const img = sharp(input).rotate();
-  const buf = await img.clone().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-    .jpeg({ quality: 80, mozjpeg: true }).toBuffer({ resolveWithObject: true });
+  const buf = await img.clone().resize({ width: 1500, height: 1500, fit: "inside", withoutEnlargement: true })
+    .jpeg({ quality: 76, mozjpeg: true, chromaSubsampling: "4:2:0" }).toBuffer({ resolveWithObject: true });
   fs.writeFileSync(out, buf.data);
   const blur = await sharp(buf.data).resize(16).jpeg({ quality: 50 }).toBuffer();
   manifest[key] = { src: `/images/${key}.jpg`, width: buf.info.width, height: buf.info.height, blur: `data:image/jpeg;base64,${blur.toString("base64")}` };
@@ -52,7 +52,15 @@ const COVER = [
   ["hero-gown", 2212, 2749],
 ];
 for (const [key, x0, x1] of COVER) {
-  const data = await sharp("assets-src/cover.png").extract({ left: x0, top: 62, width: x1 - x0, height: 674 }).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+  // Ảnh cover chỉ có ~537px chiều ngang/khung nên phóng 2x (lanczos) + khử nhiễu khối JPEG (median) + làm nét nhẹ
+  // để hiển thị trên màn hình retina không bị vỡ / mờ.
+  const data = await sharp("assets-src/cover.png")
+    .extract({ left: x0, top: 62, width: x1 - x0, height: 674 })
+    .median(3)
+    .resize({ width: (x1 - x0) * 2, kernel: "lanczos3" })
+    .sharpen({ sigma: 1.1, m1: 0.6, m2: 2.2 })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
   const info = await sharp(data).metadata();
   fs.writeFileSync(path.join(OUT, key + ".jpg"), data);
   const blur = await sharp(data).resize(16).jpeg({ quality: 50 }).toBuffer();
@@ -68,6 +76,6 @@ fs.writeFileSync(
 
 // Logo + favicon
 const logo = sharp("assets-src/logo-transparent.png").trim();
-await logo.clone().resize({ width: 900 }).png().toFile("public/brand/logo.png");
+await logo.clone().resize({ width: 900 }).png({ compressionLevel: 9, palette: true, quality: 92, effort: 10 }).toFile("public/brand/logo.png");
 const meta = await sharp("public/brand/logo.png").metadata();
 console.log("logo", meta.width, meta.height, "images", Object.keys(manifest).length);

@@ -85,7 +85,7 @@ export function Process() {
       gsap.utils.toArray<HTMLElement>("[data-m-step]").forEach((el) => {
         const num = el.querySelector("[data-m-num]");
         const img = el.querySelector("[data-m-img]");
-        gsap.fromTo(num, { scale: 0.45, opacity: 0.15, transformOrigin: "left center" }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 88%", end: "top 38%", scrub: true } });
+        gsap.fromTo(num, { scale: 0.45, opacity: 0.78, transformOrigin: "left center" }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 88%", end: "top 38%", scrub: true } });
         gsap.fromTo(el.querySelector("[data-m-clip]"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power3.inOut", scrollTrigger: { trigger: el, start: "top 70%", once: true } });
         gsap.fromTo(img, { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "bottom 30%", scrub: true } });
       });
@@ -152,7 +152,7 @@ export function Process() {
             <ol className="mt-4 grid grid-cols-4">
               {steps.map((s, i) => (
                 <li key={s.no}>
-                  <button type="button" onClick={() => jump(i)} aria-current={active === i} className={cn("flex items-baseline gap-3 text-left transition-colors duration-500", active >= i ? "text-brown" : "text-mocha/45 hover:text-brown")}>
+                  <button type="button" onClick={() => jump(i)} aria-current={active === i} className={cn("flex items-baseline gap-3 text-left transition-colors duration-500", active >= i ? "text-brown" : "text-mocha hover:text-brown")}>
                     <span className="font-display text-lg italic">{s.no}</span>
                     <span className="text-[11px] uppercase tracking-[0.2em]">{s.short}</span>
                   </button>

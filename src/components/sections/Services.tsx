@@ -42,12 +42,12 @@ export function Services() {
                   tabIndex={0}
                   className="grid grid-cols-[auto_1fr] items-start gap-x-6 gap-y-4 py-10 outline-none md:gap-x-10 md:py-14 lg:py-16"
                 >
-                  <span data-s-in className={cn("font-display text-3xl italic transition-colors duration-300 md:text-4xl", active === i ? "text-gold" : "text-brown/30")}>{s.no}</span>
+                  <span data-s-in className={cn("font-display text-3xl italic transition-colors duration-300 md:text-4xl", active === i ? "text-gold" : "text-brown/55")}>{s.no}</span>
                   <div>
                     <div data-s-in>
                       <h3 className={cn("font-display text-[1.9rem] leading-tight transition-all duration-300 md:text-[2.6rem]", active === i ? "translate-x-2 text-brown" : "text-brown/55")}>{s.title}</h3>
                     </div>
-                    <p data-s-in className={cn("mt-3 max-w-lg text-sm leading-relaxed transition-colors duration-300", active === i ? "text-mocha" : "text-mocha/60")}>{s.text}</p>
+                    <p data-s-in className={cn("mt-3 max-w-lg text-sm leading-relaxed transition-colors duration-300", active === i ? "text-mocha" : "text-mocha/80")}>{s.text}</p>
                     {/* Ảnh inline cho mobile / tablet */}
                     <div data-s-in className="relative mt-5 aspect-[4/3] w-full overflow-hidden lg:hidden">
                       <Photo k={s.image} alt={s.alt} fill sizes="(min-width:768px) 60vw, 90vw" />

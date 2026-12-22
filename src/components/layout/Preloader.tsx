@@ -29,10 +29,10 @@ export function Preloader() {
           markReady();
         },
       });
-      tl.fromTo("[data-pl-logo]", { clipPath: "inset(0 100% 0 0)", opacity: 0.3 }, { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 1.5, ease: "power2.inOut" })
-        .fromTo("[data-pl-line]", { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "power2.inOut" }, 0)
-        .to("[data-pl-content]", { opacity: 0, y: -24, duration: 0.5, ease: "power2.in" }, ">0.15")
-        .to("[data-pl-panel]", { yPercent: -101, duration: 1.1, ease: "power4.inOut", stagger: 0.08 }, ">-0.1");
+      tl.fromTo("[data-pl-logo]", { clipPath: "inset(0 100% 0 0)", opacity: 0.3 }, { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 0.8, ease: "power2.inOut" })
+        .fromTo("[data-pl-line]", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 0)
+        .to("[data-pl-content]", { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, ">0.05")
+        .to("[data-pl-panel]", { yPercent: -101, duration: 0.8, ease: "power4.inOut", stagger: 0.06 }, ">-0.1");
     }, root);
     return () => {
       window.clearTimeout(failsafe);
