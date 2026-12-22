@@ -12,7 +12,7 @@ const included = [
 
 export function Package() {
   return (
-    <section id="package" className="relative isolate overflow-hidden bg-ink py-28 text-cream md:py-44">
+    <section id="package" className="relative isolate overflow-hidden bg-ink py-20 text-cream md:py-36">
       <div aria-hidden className="absolute inset-0 -z-10">
         <Photo k="report-ballroom" alt="" fill sizes="100vw" className="opacity-[0.14] grayscale" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink" />

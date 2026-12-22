@@ -14,7 +14,7 @@ export function Gallery() {
   const reversed = [...items].reverse();
 
   return (
-    <section id="gallery" className="relative overflow-hidden bg-ivory py-24 md:py-36">
+    <section id="gallery" className="relative overflow-hidden bg-ivory py-16 md:py-28">
       <div className="container-x">
         <SectionHead eyebrow="Album cưới" title="Câu chuyện qua từng khung hình" intro="Một cuốn phim kỷ niệm đang chạy – rê chuột để dừng lại, bấm vào khung hình để xem ảnh lớn." />
 

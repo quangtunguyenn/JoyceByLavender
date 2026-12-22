@@ -164,7 +164,7 @@ export function Process() {
       </div>
 
       {/* ============ MOBILE / TABLET ============ */}
-      <div className="py-24 md:py-32 lg:hidden">
+      <div className="py-16 md:py-24 lg:hidden">
         <div className="container-x">
           <p className="eyebrow" data-reveal>Quy trình</p>
           <Words as="h2" text="Hành trình ngày cưới" className="h-display mt-4 block text-[clamp(2.3rem,8vw,3.8rem)]" />

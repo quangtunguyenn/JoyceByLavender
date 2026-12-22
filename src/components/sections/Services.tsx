@@ -28,11 +28,11 @@ export function Services() {
   }, []);
 
   return (
-    <section id="services" ref={root} className="relative bg-ivory py-24 md:py-36">
+    <section id="services" ref={root} className="relative bg-ivory py-16 md:py-28">
       <div className="container-x">
         <SectionHead eyebrow="Dịch vụ" title="Chọn trải nghiệm của bạn" intro="Từ chiếc váy đầu tiên đến khung hình cuối cùng – Joyce đồng hành cùng bạn ở từng bước." />
 
-        <div className="mt-16 grid grid-cols-1 gap-12 md:mt-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <div className="mt-10 grid grid-cols-1 gap-8 md:mt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
           <ul className="border-t border-brown/15">
             {services.map((s, i) => (
               <li key={s.id} data-s-row className="relative border-b border-brown/15">
@@ -40,7 +40,7 @@ export function Services() {
                 <article
                                     onFocus={() => setActive(i)}
                   tabIndex={0}
-                  className="grid grid-cols-[auto_1fr] items-start gap-x-6 gap-y-4 py-10 outline-none md:gap-x-10 md:py-14 lg:py-16"
+                  className="grid grid-cols-[auto_1fr] items-start gap-x-6 gap-y-4 py-8 outline-none md:gap-x-10 md:py-12 lg:py-16"
                 >
                   <span data-s-in className={cn("font-display text-3xl italic transition-colors duration-300 md:text-4xl", active === i ? "text-gold" : "text-brown/55")}>{s.no}</span>
                   <div>
@@ -49,8 +49,8 @@ export function Services() {
                     </div>
                     <p data-s-in className={cn("mt-3 max-w-lg text-sm leading-relaxed transition-colors duration-300", active === i ? "text-mocha" : "text-mocha/80")}>{s.text}</p>
                     {/* Ảnh inline cho mobile / tablet */}
-                    <div data-s-in className="relative mt-5 aspect-[4/3] w-full overflow-hidden lg:hidden">
-                      <Photo k={s.image} alt={s.alt} fill sizes="(min-width:768px) 60vw, 90vw" />
+                    <div data-s-in className="relative mt-5 aspect-[4/5] w-full overflow-hidden sm:aspect-[4/3] lg:hidden">
+                      <Photo k={s.image} alt={s.alt} fill position="50% 18%" sizes="(min-width:768px) 60vw, 90vw" />
                     </div>
                   </div>
                 </article>

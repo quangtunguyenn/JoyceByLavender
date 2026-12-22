@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden py-24 md:py-36">
+    <section id="about" className="relative overflow-hidden py-16 md:py-28">
       <div className="container-x grid grid-cols-1 items-start gap-16 lg:grid-cols-[0.8fr_1.1fr_0.9fr] lg:gap-14 xl:gap-20">
         <div className="min-w-0 lg:pt-6">
           <p className="eyebrow" data-reveal>Về Joyce by Lavender</p>

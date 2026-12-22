@@ -4,7 +4,7 @@ import { Button, Arrow } from "@/components/ui/Button";
 
 export function FreeFitting() {
   return (
-    <section className="container-x pb-24 md:pb-36">
+    <section className="container-x pb-16 md:pb-28">
       <div className="relative isolate grid overflow-hidden bg-champagne md:grid-cols-2">
         <div className="relative z-10 flex flex-col justify-center px-7 py-14 md:px-14 md:py-20 lg:px-20">
           <p className="eyebrow" data-reveal>Ưu đãi dành cho bạn</p>

@@ -44,7 +44,7 @@ export function Collection() {
   }, [idx, cat]);
 
   return (
-    <section id="collection" className="relative overflow-hidden bg-champagne/45 py-24 md:py-36">
+    <section id="collection" className="relative overflow-hidden bg-champagne/45 py-16 md:py-28">
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>

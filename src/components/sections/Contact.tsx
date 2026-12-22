@@ -6,7 +6,7 @@ const row = "border-t border-brown/15 py-5";
 
 export function Contact() {
   return (
-    <section id="contact" className="silk relative py-24 md:py-36">
+    <section id="contact" className="silk relative py-16 md:py-28">
       <div className="container-x">
         <SectionHead eyebrow="Liên hệ" title="Hẹn gặp bạn tại Joyce" intro="Ghé tiệm thử váy, trò chuyện cùng stylist hoặc để lại thông tin để được tư vấn gói dịch vụ phù hợp." />
 

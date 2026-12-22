@@ -98,7 +98,7 @@ export function Quote() {
   }, [active]);
 
   return (
-    <section ref={root} className="relative isolate overflow-hidden bg-ink py-28 text-cream md:py-44">
+    <section ref={root} className="relative isolate overflow-hidden bg-ink py-20 text-cream md:py-36">
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <div data-q-bg className="absolute -inset-y-[10%] inset-x-0">
           <Photo k="red-embrace" alt="" fill sizes="100vw" position="50% 30%" className="opacity-[0.16] grayscale-[0.3]" />
