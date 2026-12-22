@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf7ef;
+  --color-ivory: #f5eedf;
+  --color-champagne: #f0e0bf;
+  --color-sand: #e3d0ac;
+  --color-gold: #b58e55;
+  --color-mocha: #8b6b4a;
+  --color-brown: #5e3410;
+  --color-ink: #2a180b;
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 4s linear infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-swipe-hint: swipe-hint 2.2s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes swipe-hint {
+    0%, 100% { transform: translateX(0); opacity: 0.55; }
+    50% { transform: translateX(-14px); opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(34, 165, 89, 0.22); }
+    70%, 100% { box-shadow: 0 0 0 6px rgba(34, 165, 89, 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@media (min-width: 1024px) { body { font-size: 16px; } }
+
+::selection { background: var(--color-champagne); color: var(--color-brown); }
+
+/* Hạt giấy mịn toàn trang */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-mocha);
+  }
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--color-brown);
+  }
+  .container-x { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-x { padding-inline: 2.5rem; } }
+  @media (min-width: 1280px) { .container-x { padding-inline: 4.5rem; } }
+}
+
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.word-inner { display: inline-block; will-change: transform; }
+
+.text-outline-dark { color: transparent; -webkit-text-stroke: 1px rgba(94, 52, 16, 0.22); }
+.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(240, 224, 191, 0.28); }
+
+.no-scrollbar { scrollbar-width: none; }
+
+@media (max-width: 1023px) { .no-scrollbar-mobile { scrollbar-width: none; } .no-scrollbar-mobile::-webkit-scrollbar { display: none; } }
+.thin-scroll { scrollbar-width: thin; scrollbar-color: rgba(94, 52, 16, 0.35) transparent; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.silk {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(240, 224, 191, 0.75), transparent 70%),
+    radial-gradient(55% 45% at 90% 30%, rgba(227, 208, 172, 0.55), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(245, 238, 223, 1), transparent 70%),
+    var(--color-cream);
+}
